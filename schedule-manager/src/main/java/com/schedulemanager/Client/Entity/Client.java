@@ -33,12 +33,15 @@ public class Client {
 
     private String note;
 
-    private Boolean active;
+    private Boolean active = true;
 
     private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
+        if (active == null) {
+            active = true;
+        }
         createdAt = LocalDateTime.now();
     }
 }
